@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -55,8 +56,11 @@ public class StarfleetManager {
 	 * Returns the total annual maintenance cost of the fleet (which is the sum of maintenance costs of all the fleet's ships)
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
-		// TODO (Question 6): implement
-		return 0;
+		int sum = 0;
+		for (Spaceship s : fleet){
+			sum += s.getAnnualMaintenanceCost();
+		}
+		return sum;
 
 	}
 
@@ -65,8 +69,15 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
+		HashSet<String> weaponNames = new HashSet<>();
+		for (Spaceship s : fleet){
+			if ((s instanceof myBattleship)){
+				for (Weapon w : ((myBattleship)s).getWeapon()){
+					weaponNames.add(w.getName());
+				}
+			}
+		}
+		return  weaponNames;
 
 	}
 
@@ -106,9 +117,21 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
-
+		HashMap<Officer, Spaceship> HighestRankingOfficerPerShip = new HashMap<>();
+		for (Spaceship s : fleet){
+			Officer highest = null;
+			for (CrewMember m : s.getCrewMembers()){
+				if (m instanceof Officer of){
+					if (highest == null || of.getRank().compareTo(highest.getRank()) > 0) {
+                        highest = of;
+                }
+				}
+			}
+			if(highest != null){
+              HighestRankingOfficerPerShip.put(highest, s);	
+			}
+		}
+		return HighestRankingOfficerPerShip;
 	}
 
 	/*
