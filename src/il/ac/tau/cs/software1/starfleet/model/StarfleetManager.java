@@ -99,7 +99,7 @@ public class StarfleetManager {
 	 * This method is given to you as well, but it has a bug: see Question 10.
 	 */
 	public static float getAverageAgeOfFleetOfficers(Collection<Spaceship> fleet) {
-		int sumOfAges = 0;
+		float sumOfAges = 0;
 		int numberOfOfficers = 0;
 		for (Spaceship ship : fleet) {
 			for (CrewMember crewMember : ship.getCrewMembers()) {
@@ -155,9 +155,9 @@ public class StarfleetManager {
           int cmp = Integer.compare(e1.getValue(), e2.getValue());
           if (cmp != 0) {
            return cmp;
-        }
+    }
         return e1.getKey().compareTo(e2.getKey());
-    });
+});
 
         return result;
 	}
